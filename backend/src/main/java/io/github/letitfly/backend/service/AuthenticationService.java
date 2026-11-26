@@ -9,9 +9,11 @@ import io.github.letitfly.backend.exception.InvalidCredentialsException;
 import io.github.letitfly.backend.repository.UserRepository;
 import io.github.letitfly.backend.security.CustomUserDetails;
 import io.github.letitfly.backend.security.JwtService;
-import io.github.letitfly.backend.security.MyUserDetailsService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,12 +23,11 @@ import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
 public class AuthenticationService {
     private static final String DEFAULT_ROLE = "BUYER";
 
     private final UserRepository userRepository;
-    private final MyUserDetailsService userDetailsService;
+    private final AuthenticationManager authenticationManager;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
@@ -48,20 +49,16 @@ public class AuthenticationService {
     }
 
     public AuthResponse login(LoginRequest request) {
-        String email = normalizeEmail(request.email());
-
-        CustomUserDetails userDetails;
         try {
-            userDetails = userDetailsService.loadUserByUsername(email);
-        } catch (UsernameNotFoundException exception) {
+            Authentication authentication = authenticationManager.authenticate(
+                    UsernamePasswordAuthenticationToken.unauthenticated(
+                            normalizeEmail(request.email()), request.password()));
+
+            CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+            return new AuthResponse(jwtService.generateAccessToken(userDetails));
+        } catch (AuthenticationException exception) {
             throw new InvalidCredentialsException();
         }
-
-        if (!passwordEncoder.matches(request.password(), userDetails.getPassword())) {
-            throw new InvalidCredentialsException();
-        }
-
-        return new AuthResponse(jwtService.generateAccessToken(userDetails));
     }
 
     private String normalizeEmail(String email) {
