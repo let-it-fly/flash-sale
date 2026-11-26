@@ -9,14 +9,17 @@ import io.github.letitfly.backend.exception.InvalidCredentialsException;
 import io.github.letitfly.backend.repository.UserRepository;
 import io.github.letitfly.backend.security.CustomUserDetails;
 import io.github.letitfly.backend.security.JwtService;
-import io.github.letitfly.backend.security.MyUserDetailsService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -33,7 +36,7 @@ class AuthenticationServiceTest {
     private UserRepository userRepository;
 
     @Mock
-    private MyUserDetailsService userDetailsService;
+    private AuthenticationManager authenticationManager;
 
     @Mock
     private PasswordEncoder passwordEncoder;
@@ -86,7 +89,7 @@ class AuthenticationServiceTest {
                 .hasMessageContaining("buyer@example.com");
 
         verify(userRepository, never()).save(any());
-        verifyNoInteractions(passwordEncoder, jwtService);
+        verifyNoInteractions(passwordEncoder, authenticationManager, jwtService);
     }
 
     @Test
@@ -94,42 +97,46 @@ class AuthenticationServiceTest {
         LoginRequest request = new LoginRequest(" Buyer@Example.com ", "password123");
         CustomUserDetails userDetails =
                 new CustomUserDetails(1L, "buyer@example.com", "encoded-password", "BUYER");
-        when(userDetailsService.loadUserByUsername("buyer@example.com")).thenReturn(userDetails);
-        when(passwordEncoder.matches("password123", "encoded-password")).thenReturn(true);
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                userDetails, null, userDetails.getAuthorities());
+        when(authenticationManager.authenticate(any(Authentication.class))).thenReturn(authentication);
         when(jwtService.generateAccessToken(userDetails)).thenReturn("access-token");
 
         AuthResponse response = authenticationService.login(request);
 
         assertThat(response.accessToken()).isEqualTo("access-token");
-        verify(userDetailsService).loadUserByUsername("buyer@example.com");
-        verify(passwordEncoder).matches("password123", "encoded-password");
+
+        ArgumentCaptor<Authentication> authenticationCaptor =
+                ArgumentCaptor.forClass(Authentication.class);
+        verify(authenticationManager).authenticate(authenticationCaptor.capture());
+        Authentication capturedAuthentication = authenticationCaptor.getValue();
+        assertThat(capturedAuthentication.getPrincipal()).isEqualTo("buyer@example.com");
+        assertThat(capturedAuthentication.getCredentials()).isEqualTo("password123");
     }
 
     @Test
-    void loginThrowsWhenUserNotFound() {
-        LoginRequest request = new LoginRequest("buyer@example.com", "password123");
-        when(userDetailsService.loadUserByUsername("buyer@example.com"))
-                .thenThrow(new UsernameNotFoundException("user not found"));
-
-        assertThatThrownBy(() -> authenticationService.login(request))
-                .isInstanceOf(InvalidCredentialsException.class)
-                .hasMessage("Invalid email or password");
-
-        verifyNoInteractions(passwordEncoder, jwtService);
-    }
-
-    @Test
-    void loginThrowsWhenPasswordDoesNotMatch() {
+    void loginThrowsWhenAuthenticationFails() {
         LoginRequest request = new LoginRequest("buyer@example.com", "wrong-password");
-        CustomUserDetails userDetails =
-                new CustomUserDetails(1L, "buyer@example.com", "encoded-password", "BUYER");
-        when(userDetailsService.loadUserByUsername("buyer@example.com")).thenReturn(userDetails);
-        when(passwordEncoder.matches("wrong-password", "encoded-password")).thenReturn(false);
+        when(authenticationManager.authenticate(any(Authentication.class)))
+                .thenThrow(new BadCredentialsException("Bad credentials"));
 
         assertThatThrownBy(() -> authenticationService.login(request))
                 .isInstanceOf(InvalidCredentialsException.class)
                 .hasMessage("Invalid email or password");
 
-        verify(jwtService, never()).generateAccessToken(any());
+        verifyNoInteractions(jwtService);
+    }
+
+    @Test
+    void loginConvertsAccountStatusExceptionToInvalidCredentials() {
+        LoginRequest request = new LoginRequest("buyer@example.com", "password123");
+        when(authenticationManager.authenticate(any(Authentication.class)))
+                .thenThrow(new DisabledException("Account disabled"));
+
+        assertThatThrownBy(() -> authenticationService.login(request))
+                .isInstanceOf(InvalidCredentialsException.class)
+                .hasMessage("Invalid email or password");
+
+        verifyNoInteractions(jwtService);
     }
 }
