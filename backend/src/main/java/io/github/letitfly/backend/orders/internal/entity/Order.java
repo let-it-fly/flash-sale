@@ -1,6 +1,6 @@
-package io.github.letitfly.backend.entity;
+package io.github.letitfly.backend.orders.internal.entity;
 
-import io.github.letitfly.backend.enums.OrderStatus;
+import io.github.letitfly.backend.orders.internal.enums.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
