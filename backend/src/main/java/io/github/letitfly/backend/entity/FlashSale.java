@@ -42,10 +42,8 @@ public class FlashSale {
     @Enumerated(EnumType.STRING)
     private FlashSaleStatus status;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @OnDelete(action = OnDeleteAction.RESTRICT)
-    @JoinColumn(name = "created_by", nullable = false)
-    private User createdBy;
+    @Column(name = "created_by", nullable = false)
+    private Long createdBy;
 
 
 }

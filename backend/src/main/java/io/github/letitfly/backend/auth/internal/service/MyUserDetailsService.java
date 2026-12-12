@@ -1,6 +1,6 @@
 package io.github.letitfly.backend.auth.internal.service;
 
-import io.github.letitfly.backend.repository.UserRepository;
+import io.github.letitfly.backend.auth.internal.repository.UserRepository;
 import io.github.letitfly.backend.auth.internal.security.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;

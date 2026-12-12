@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.exception;
+package io.github.letitfly.backend.auth;
 
 public class InvalidCredentialsException extends RuntimeException {
     public InvalidCredentialsException() {

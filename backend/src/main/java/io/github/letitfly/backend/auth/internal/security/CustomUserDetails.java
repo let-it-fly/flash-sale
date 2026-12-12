@@ -1,6 +1,6 @@
 package io.github.letitfly.backend.auth.internal.security;
 
-import io.github.letitfly.backend.entity.User;
+import io.github.letitfly.backend.auth.internal.entity.User;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;

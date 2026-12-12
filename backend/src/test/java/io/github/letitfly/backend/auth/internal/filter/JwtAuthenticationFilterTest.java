@@ -1,9 +1,8 @@
-package io.github.letitfly.backend.security;
+package io.github.letitfly.backend.auth.internal.filter;
 
 import io.github.letitfly.backend.auth.AuthenticatedUser;
 import io.github.letitfly.backend.auth.internal.security.CustomUserDetails;
 import io.github.letitfly.backend.auth.internal.security.JwtProperties;
-import io.github.letitfly.backend.auth.internal.filter.JwtAuthenticationFilter;
 import io.github.letitfly.backend.auth.internal.service.JwtService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,12 +1,12 @@
 package io.github.letitfly.backend.auth.internal.service;
 
+import io.github.letitfly.backend.auth.EmailAlreadyExistsException;
+import io.github.letitfly.backend.auth.InvalidCredentialsException;
 import io.github.letitfly.backend.auth.internal.dto.AuthResponse;
 import io.github.letitfly.backend.auth.internal.dto.LoginRequest;
 import io.github.letitfly.backend.auth.internal.dto.RegisterRequest;
-import io.github.letitfly.backend.entity.User;
-import io.github.letitfly.backend.exception.EmailAlreadyExistsException;
-import io.github.letitfly.backend.exception.InvalidCredentialsException;
-import io.github.letitfly.backend.repository.UserRepository;
+import io.github.letitfly.backend.auth.internal.entity.User;
+import io.github.letitfly.backend.auth.internal.repository.UserRepository;
 import io.github.letitfly.backend.auth.internal.security.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;

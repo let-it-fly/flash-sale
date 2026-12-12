@@ -1,8 +1,7 @@
-package io.github.letitfly.backend.repository;
+package io.github.letitfly.backend.auth.internal.repository;
 
-import io.github.letitfly.backend.entity.User;
+import io.github.letitfly.backend.auth.internal.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Optional;
 

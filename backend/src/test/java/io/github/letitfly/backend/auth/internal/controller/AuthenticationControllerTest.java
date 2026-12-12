@@ -1,13 +1,12 @@
-package io.github.letitfly.backend.controller;
+package io.github.letitfly.backend.auth.internal.controller;
 
-import io.github.letitfly.backend.auth.internal.controller.AuthenticationController;
+import io.github.letitfly.backend.auth.EmailAlreadyExistsException;
+import io.github.letitfly.backend.auth.InvalidCredentialsException;
 import io.github.letitfly.backend.auth.internal.dto.AuthResponse;
 import io.github.letitfly.backend.auth.internal.dto.LoginRequest;
 import io.github.letitfly.backend.auth.internal.dto.RegisterRequest;
-import io.github.letitfly.backend.exception.EmailAlreadyExistsException;
-import io.github.letitfly.backend.exception.GlobalExceptionHandler;
-import io.github.letitfly.backend.exception.InvalidCredentialsException;
 import io.github.letitfly.backend.auth.internal.service.AuthenticationService;
+import io.github.letitfly.backend.exception.GlobalExceptionHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
