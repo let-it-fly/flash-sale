@@ -1,6 +1,6 @@
-package io.github.letitfly.backend.entity;
+package io.github.letitfly.backend.sales.internal.entity;
 
-import io.github.letitfly.backend.enums.FlashSaleStatus;
+import io.github.letitfly.backend.sales.internal.enums.FlashSaleStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
