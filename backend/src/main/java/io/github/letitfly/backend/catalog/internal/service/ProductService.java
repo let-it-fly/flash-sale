@@ -1,9 +1,9 @@
-package io.github.letitfly.backend.service;
+package io.github.letitfly.backend.catalog.internal.service;
 
-import io.github.letitfly.backend.dto.ProductResponse;
-import io.github.letitfly.backend.exception.ProductNotFoundException;
-import io.github.letitfly.backend.mapper.ProductMapper;
-import io.github.letitfly.backend.repository.ProductRepository;
+import io.github.letitfly.backend.catalog.ProductNotFoundException;
+import io.github.letitfly.backend.catalog.internal.dto.ProductResponse;
+import io.github.letitfly.backend.catalog.internal.mapper.ProductMapper;
+import io.github.letitfly.backend.catalog.internal.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

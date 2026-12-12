@@ -2,6 +2,7 @@ package io.github.letitfly.backend.exception;
 
 import io.github.letitfly.backend.auth.EmailAlreadyExistsException;
 import io.github.letitfly.backend.auth.InvalidCredentialsException;
+import io.github.letitfly.backend.catalog.ProductNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;

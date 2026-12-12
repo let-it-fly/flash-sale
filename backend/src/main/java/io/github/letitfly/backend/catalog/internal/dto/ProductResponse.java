@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.dto;
+package io.github.letitfly.backend.catalog.internal.dto;
 
 import java.math.BigDecimal;
 

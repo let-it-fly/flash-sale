@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.entity;
+package io.github.letitfly.backend.catalog.internal.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

@@ -1,7 +1,7 @@
-package io.github.letitfly.backend.controller;
+package io.github.letitfly.backend.catalog.internal.controller;
 
-import io.github.letitfly.backend.dto.ProductResponse;
-import io.github.letitfly.backend.service.ProductService;
+import io.github.letitfly.backend.catalog.internal.dto.ProductResponse;
+import io.github.letitfly.backend.catalog.internal.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
