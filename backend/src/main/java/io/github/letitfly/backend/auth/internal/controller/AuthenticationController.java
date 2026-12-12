@@ -1,9 +1,9 @@
-package io.github.letitfly.backend.controller;
+package io.github.letitfly.backend.auth.internal.controller;
 
-import io.github.letitfly.backend.dto.AuthResponse;
-import io.github.letitfly.backend.dto.LoginRequest;
-import io.github.letitfly.backend.dto.RegisterRequest;
-import io.github.letitfly.backend.service.AuthenticationService;
+import io.github.letitfly.backend.auth.internal.dto.AuthResponse;
+import io.github.letitfly.backend.auth.internal.dto.LoginRequest;
+import io.github.letitfly.backend.auth.internal.dto.RegisterRequest;
+import io.github.letitfly.backend.auth.internal.service.AuthenticationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

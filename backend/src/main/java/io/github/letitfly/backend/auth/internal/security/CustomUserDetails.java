@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.security;
+package io.github.letitfly.backend.auth.internal.security;
 
 import io.github.letitfly.backend.entity.User;
 import lombok.Getter;

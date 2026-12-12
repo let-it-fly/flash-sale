@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.config;
+package io.github.letitfly.backend.auth.internal.security;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

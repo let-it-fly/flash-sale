@@ -1,6 +1,7 @@
-package io.github.letitfly.backend.security;
+package io.github.letitfly.backend.auth.internal.service;
 
-import io.github.letitfly.backend.config.JwtProperties;
+import io.github.letitfly.backend.auth.internal.security.JwtProperties;
+import io.github.letitfly.backend.auth.internal.security.CustomUserDetails;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;

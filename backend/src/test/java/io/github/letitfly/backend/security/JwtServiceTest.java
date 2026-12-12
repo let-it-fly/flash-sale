@@ -1,6 +1,8 @@
 package io.github.letitfly.backend.security;
 
-import io.github.letitfly.backend.config.JwtProperties;
+import io.github.letitfly.backend.auth.internal.security.CustomUserDetails;
+import io.github.letitfly.backend.auth.internal.security.JwtProperties;
+import io.github.letitfly.backend.auth.internal.service.JwtService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

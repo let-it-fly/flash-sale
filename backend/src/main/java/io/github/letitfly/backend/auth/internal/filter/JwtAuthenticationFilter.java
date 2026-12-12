@@ -1,5 +1,7 @@
-package io.github.letitfly.backend.security;
+package io.github.letitfly.backend.auth.internal.filter;
 
+import io.github.letitfly.backend.auth.AuthenticatedUser;
+import io.github.letitfly.backend.auth.internal.service.JwtService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;

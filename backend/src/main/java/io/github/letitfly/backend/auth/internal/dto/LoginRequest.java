@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.dto;
+package io.github.letitfly.backend.auth.internal.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
