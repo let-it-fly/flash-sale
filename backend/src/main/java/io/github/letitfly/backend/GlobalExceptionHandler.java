@@ -1,4 +1,4 @@
-package io.github.letitfly.backend.exception;
+package io.github.letitfly.backend;
 
 import io.github.letitfly.backend.auth.EmailAlreadyExistsException;
 import io.github.letitfly.backend.auth.InvalidCredentialsException;
